@@ -36,7 +36,7 @@ Current product maturity assessment: **prototype / technical demo**. This is a p
 ## Confirmed engineering risks
 
 ### P0 — CI dependency mismatch
-The CI workflow installs FastAPI, multipart, Hugging Face Hub, Pillow and httpx, but does not install the full runtime dependencies in `requirements.txt` (notably NumPy and ONNX Runtime). The workflow then imports `main.py` through unittest discovery. This is likely to fail on a clean runner unless those dependencies happen to be preinstalled. Re-run CI on a clean runner and align CI installation with the runtime dependency manifest.
+The latest inspected GitHub Actions run (run #7, commit 468038a) failed exactly at unittest import: `ModuleNotFoundError: No module named 'numpy'`. The workflow installed a hand-picked subset rather than `requirements.txt`. I updated the workflow to install `-r requirements.txt` plus `httpx` before running tests. A fresh run for this change had not yet appeared at the time of this report.
 
 ### P0 — No production-grade usage enforcement
 The daily request limit is stored in a process-local Python dictionary keyed by client IP. It resets on restart, is not shared across instances, and is not suitable as a paid-plan quota or abuse-control mechanism. Behind a reverse proxy, client IP handling must also be verified; blindly trusting forwarded headers would create a spoofing risk.
@@ -75,7 +75,7 @@ The following were not independently verified in this audit:
 - Independent test set and cross-field/cross-season generalization.
 - Live API response and real image inference: the public service URL could not be inspected with the available web reader.
 - Current GitHub Actions run status.
-- Full contents of the tests directory and whether historical tests have since been replaced.
+- Full model-inference behavior against the actual deployed ONNX artifact.
 
 ## Product differentiation: preliminary conclusion
 
