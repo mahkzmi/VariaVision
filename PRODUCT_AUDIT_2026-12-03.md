@@ -24,7 +24,7 @@ Current product maturity assessment: **prototype / technical demo**. This is a p
 ## What exists
 
 - FastAPI application with `/`, `/health`, and `POST /detect`.
-- Model loading from local path or Hugging Face repository `mahkmi/Varia-Vision-Model` (configured default in code: `mahkzmi/Varia-Vision-Model`).
+- Model loading from local path or Hugging Face repository `mahkzmi/Varia-Vision-Model`.
 - ONNX Runtime CPU inference.
 - Image upload byte limit (default 25 MiB), pixel limit (30 million), and maximum working image side (2048 px).
 - Letterbox-style resize/padding to model input dimensions.
